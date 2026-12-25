@@ -21,6 +21,7 @@ param(
 	[switch]$DryRun,
 	[switch]$CheckOnly,
 	[string]$GameDir = "S:\steam\steamapps\common\Crypt of the NecroDancer",
+	[string]$Prism = "C:\Users\Nitropc\code\libs\prism\prism-windows-x64",
 	[string]$Repo = "gomods1/crypt_access"
 )
 $ErrorActionPreference = "Stop"
@@ -85,7 +86,7 @@ if (-not $CheckOnly) {
 		if (-not $p.WaitForExit(20000)) { Fail "the game did not close; close it and run again" }
 		"game closed"
 	}
-	& (Join-Path $PSScriptRoot "package.ps1")
+	& (Join-Path $PSScriptRoot "package.ps1") -Prism $Prism
 	if (-not (Test-Path $zip)) { Fail "zip missing: $zip" }
 	Add-Type -AssemblyName System.IO.Compression.FileSystem
 	$z = [IO.Compression.ZipFile]::OpenRead($zip)

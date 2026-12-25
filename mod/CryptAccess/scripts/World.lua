@@ -151,7 +151,9 @@ function World.category(entity)
 	if entity.explosive then
 		return "trap"
 	end
-	if entity.shopkeeper then
+	-- Lobby NPCs such as the caged Beastmaster also have enemy, health and a beat counter.
+	-- Keep them in the character scanner and out of combat cues and enemy patterns.
+	if entity.shopkeeper or entity.npcUnlockable or entity.enemyPoolNPC then
 		return "npc"
 	end
 	if entity.enemy and entity.health then
@@ -170,7 +172,7 @@ function World.category(entity)
 	if entity.shrine then
 		return "shrine"
 	end
-	if entity.interactableSelectCharacter or entity.interactable or entity.npcUnlockable then
+	if entity.interactableSelectCharacter or entity.interactable then
 		return "npc"
 	end
 	if entity.trap then

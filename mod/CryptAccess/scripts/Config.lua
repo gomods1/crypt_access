@@ -1,5 +1,5 @@
 -- Crypt Access settings. They are game settings (necro.config.Settings, user scope), so they appear
--- in the game's own settings menus under this mod, are saved by the game and need no file editing.
+-- in the game's own settings menus, are saved by the game and need no file editing.
 
 local Settings = require("necro.config.Settings")
 local Enum = require("system.utils.Enum")
@@ -11,6 +11,25 @@ local Config = {}
 local function name(key)
 	return Strings.get("setting." .. key)
 end
+
+-- The game lists a mod's settings under Options, Mod options, but hides that whole group from players
+-- without the Synchrony DLC (SettingsGroups.lua: layerVisibility needs config.multiplayer, and Config.lua
+-- sets that from platformDLC.isOwned("Synchrony")). GitHub issue 1. This action's treeKey has no parent
+-- group, so it is a row of Options itself for everyone, like the game's "Reassign controls".
+openSettings = Settings.user.action({
+	id = "openSettings",
+	treeKey = "cryptAccess",
+	name = "Crypt Access",
+	order = 110,
+	action = function()
+		-- Required here, not at the top: this script loads at preload, before the game's menus.
+		require("necro.menu.settings.SettingsMenu").open({
+			prefix = "mod.CryptAccess",
+			title = "Crypt Access",
+			submenu = true,
+		})
+	end,
+})
 
 cueEnemies = Settings.user.bool({
 	id = "cues.enemies",

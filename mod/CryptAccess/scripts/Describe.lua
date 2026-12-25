@@ -8,6 +8,7 @@ local CurrentLevel = require("necro.game.level.CurrentLevel")
 local Entities = require("system.game.Entities")
 
 local Config = require("CryptAccess.Config")
+local EnemyPattern = require("CryptAccess.EnemyPattern")
 local Strings = require("CryptAccess.Strings")
 
 local Describe = {}
@@ -148,18 +149,7 @@ function Describe.facts(entity)
 	if type(damage) == "number" and damage > 0 and damage <= 40 then
 		lines[#lines + 1] = Strings.get("detail.damage", { hearts = hearts(damage) })
 	end
-	local interval = field(entity, "beatDelay", "interval")
-	local aiType = field(entity, "ai", "id")
-	local okIdle, idle = pcall(function()
-		return require("necro.game.enemy.ai.AI").Type.IDLE
-	end)
-	if type(interval) == "number" and interval >= 1 and aiType ~= nil and not (okIdle and aiType == idle) then
-		if interval == 1 then
-			lines[#lines + 1] = Strings.get("detail.movesEveryBeat")
-		else
-			lines[#lines + 1] = Strings.get("detail.movesEvery", { n = interval })
-		end
-	end
+	lines[#lines + 1] = EnemyPattern.pace(entity)
 	return lines
 end
 

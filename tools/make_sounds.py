@@ -4,7 +4,7 @@ a mono OGG in mod/CryptAccess/sounds (needs genny-reloaded and ffmpeg on PATH).
     python tools/make_sounds.py
 
 Each cue has its own family of sound so they stay apart when several play on one beat:
-enemy short beast snarl, danger high double beep, trap mechanical clack, item glockenspiel, exit wind
+enemy beast snarl, rest shorter grunt, danger high double beep, trap mechanical clack, item glockenspiel, exit wind
 gust, beacon sonar ping, tick woodblock, wall gravel crunch (diggable), wallsolid hard knock
 (not diggable: walking into it drops the coin multiplier), freeze/unfreeze falling/rising sweeps.
 Edit batch.json, re-run, and check `genny-reloaded info tools/cues/*.wav` (loudness about -7 to -12).

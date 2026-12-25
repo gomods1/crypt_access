@@ -1,23 +1,18 @@
 -- Detail lines (Ctrl+Up) for things the player focuses with the scanner or the review cursor.
 -- Line 1 is what was just spoken; the rest are facts about that one thing only.
 
-local Action = require("necro.game.system.Action")
 local Entities = require("system.game.Entities")
 local Health = require("necro.game.character.Health")
 local LevelExit = require("necro.game.tile.LevelExit")
 local PriceTag = require("necro.game.item.PriceTag")
 
 local Describe = require("CryptAccess.Describe")
+local EnemyPattern = require("CryptAccess.EnemyPattern")
 local Strings = require("CryptAccess.Strings")
 local Text = require("CryptAccess.Text")
 local World = require("CryptAccess.World")
 
 local Details = {}
-
-local directionNames = {
-	[1] = "dirname.right", [2] = "dirname.upRight", [3] = "dirname.up", [4] = "dirname.upLeft",
-	[5] = "dirname.left", [6] = "dirname.downLeft", [7] = "dirname.down", [8] = "dirname.downRight",
-}
 
 local function add(lines, text)
 	if type(text) == "string" and text ~= "" then
@@ -64,26 +59,26 @@ function Details.health(entity)
 end
 
 --- "Acts on the next beat" / "Acts in 2 beats".
-function Details.nextMove(entity)
-	if not entity.beatDelay then
-		return nil
-	end
-	local counter = entity.beatDelay.counter or 0
-	if entity.stun and (entity.stun.counter or 0) > 0 then
-		return Strings.get("detail.stunned")
-	end
-	if counter <= 0 then
-		return Strings.get("detail.actsNext")
-	end
-	return Strings.get("detail.actsIn", { n = counter + 1 })
-end
+Details.nextMove = EnemyPattern.nextMove
 
 function Details.facing(entity)
 	local direction = entity.facingDirection and entity.facingDirection.direction
-	local key = direction and directionNames[direction]
-	if key then
-		return Strings.get("detail.facing", { dir = Strings.get(key) })
+	local dir = EnemyPattern.direction(direction)
+	if dir then
+		return Strings.get("detail.facing", { dir = dir })
 	end
+end
+
+--- One self-contained line per visible enemy in the paused review.
+function Details.enemyPattern(entity, where)
+	local parts = { World.name(entity), where }
+	add(parts, Details.nextMove(entity))
+	add(parts, EnemyPattern.pace(entity))
+	local _, state = EnemyPattern.timing(entity)
+	if state ~= "pattern.stationary" then
+		add(parts, EnemyPattern.movement(entity) or Details.facing(entity))
+	end
+	return Strings.join(parts)
 end
 
 --- A secret shopkeeper's offer, as drawn over its head: "Transmogrify one of your items? Cost: 30 coins".
@@ -109,6 +104,7 @@ function Details.forEntity(entity)
 	local person = entity.shopkeeper or entity.greetable or entity.interactable or entity.npcUnlockable
 	if (entity.enemy or entity.beatDelay) and not person then
 		add(lines, Details.nextMove(entity))
+		add(lines, EnemyPattern.movement(entity))
 		add(lines, Details.facing(entity))
 	end
 	if entity.stairLocker then

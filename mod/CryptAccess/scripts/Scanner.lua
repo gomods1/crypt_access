@@ -6,6 +6,7 @@
 -- Exits are tiles (Stairs, LockedStairs, lobby stairs): found by scanning revealed tiles.
 
 local Entities = require("system.game.Entities")
+local GameState = require("necro.client.GameState")
 local Tile = require("necro.game.tile.Tile")
 
 local Buffers = require("CryptAccess.Buffers")
@@ -257,7 +258,33 @@ function Scanner.selected()
 	end
 end
 
+-- A pause is asynchronous. Snapshot only once it has actually taken effect, including the pause menu.
+-- Leave scanner selection, category, beacon target and the focused item's details untouched.
+local reviewing = false
+event.tick.add("cryptAccessEnemyReview", { order = "hud", sequence = 62 }, function()
+	local paused = GameState.isPaused() and World.inLevel() and not World.inEditor()
+	if paused == reviewing then
+		return
+	end
+	reviewing = paused
+	if not paused then
+		Buffers.clear("patterns")
+		return
+	end
+	local px, py = World.playerPosition()
+	local lines = {}
+	for _, entry in ipairs(Scanner.build("enemy")) do
+		local e = Entities.getEntityByID(entry.id)
+		if e then
+			lines[#lines + 1] = Details.enemyPattern(e, World.direction(entry.x - px, entry.y - py))
+		end
+	end
+	Buffers.set("patterns", lines, false)
+end)
+
 event.gameStateLevel.add("cryptAccessScannerReset", { order = "resetLevelVariables", sequence = 50 }, function()
+	reviewing = false
+	Buffers.clear("patterns")
 	currentKey = false
 	entries = {}
 end)

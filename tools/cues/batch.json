@@ -39,6 +39,43 @@
    ]
   },
   {
+   "out": "rest.wav",
+   "duration": 0.1,
+   "normalize": -2,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "growl",
+     "params": {
+      "dur": 0.1,
+      "size": 0.8,
+      "seed": 11
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "highpass",
+     "cutoff": 120
+    },
+    {
+     "type": "gain",
+     "db": 15
+    },
+    {
+     "type": "limiter",
+     "ceiling": -2
+    },
+    {
+     "type": "fade",
+     "out": 0.025
+    },
+    {
+     "type": "mono"
+    }
+   ]
+  },
+  {
    "out": "danger.wav",
    "duration": 0.17,
    "normalize": -2,

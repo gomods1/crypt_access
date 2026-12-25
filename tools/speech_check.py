@@ -18,7 +18,7 @@ for line in lines:
         says.append((float(m.group(1)), m.group(2)))
 print(len(says), "spoken lines")
 
-raw = re.compile(r"\bnil\b|\{\w+\}|\bkey_\d|%[sd]|\b(?:scan|hud|event|tile|detail|menu|help|dir|path|slot|price|setting|tutorial|summary|charSelect|text|buffer|beacon|freeze)\.[a-zA-Z]")
+raw = re.compile(r"\bnil\b|\{\w+\}|\bkey_\d|%[sd]|\b(?:scan|hud|event|tile|detail|pattern|menu|help|dir|path|slot|price|setting|tutorial|summary|charSelect|text|buffer|beacon|freeze)\.[a-zA-Z]")
 bad = [s for _, s in says if raw.search(s)]
 print("raw keys or placeholders:", len(bad))
 for b in bad[:12]:

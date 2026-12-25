@@ -1,7 +1,7 @@
 -- Tutorial lessons for the mod itself. The game's tutorial (labels and Cadence's voice lines) teaches
 -- the game; these lines teach Crypt Access's keys at the moment each one becomes useful, written for a
 -- player who cannot see the screen. Each lesson is spoken once per tutorial, queued after the game's
--- own lines, and goes to the Events buffer. Setting: Options, Mod settings, Crypt Access, tutorial hints.
+-- own lines, and goes to the Events buffer. Setting: Options, Crypt Access, tutorial hints.
 
 local CurrentLevel = require("necro.game.level.CurrentLevel")
 local Entities = require("system.game.Entities")

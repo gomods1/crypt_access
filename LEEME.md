@@ -53,7 +53,8 @@ En todas partes:
 - R: repetir lo último dicho.
 - Control más Arriba o Abajo: leer los detalles de lo último enfocado (la vida y el próximo movimiento de un
   enemigo, el precio y la descripción de un objeto, los detalles de un ajuste), línea a línea.
-- Control más Izquierda o Derecha: cambiar entre las listas Detalles, Eventos, Alrededores e Inventario.
+- Control más Izquierda o Derecha cambia de lista y omite las vacías. En pausa, Patrones de enemigos
+  aparece justo después de Detalles, antes de Eventos, Alrededores e Inventario.
 
 En los menús funcionan las teclas del juego (flechas, Intro, Escape, Izquierda y Derecha para cambiar
 valores). Cada menú dice su título, su mensaje y la opción elegida con su posición. Los campos de texto
@@ -70,21 +71,40 @@ Durante el juego:
   puertas, personajes y santuarios, trampas, carteles).
 - N: la ruta a pie hasta la cosa elegida en el escáner ("3 derecha, 2 abajo, cava hacia arriba").
 - U: la ruta a la zona sin explorar más cercana.
-- B: baliza. Suena en cada pulso desde el siguiente giro de la ruta hacia la cosa elegida (o la zona sin
-  explorar) hasta que llegas. B otra vez la apaga.
+- B activa o desactiva la baliza en el siguiente giro de la ruta hacia lo que has elegido o hacia la
+  zona sin explorar. Deja de sonar en combate y vuelve sola cuando pasa el peligro.
 - Mayúsculas más flechas: mover un cursor de revisión por el mapa sin moverte; Fin lo devuelve a ti.
 - C: las cuatro casillas a tu alrededor.
 - H: vida. G: oro y diamantes. I: inventario. L: profundidad, nivel, tiempo de canción restante y si la
   salida está cerrada. M: multiplicador de monedas.
 
+## Cómo aprender los patrones de los enemigos
+
+- Pulsa Espacio para congelar el juego. Desde Detalles, Control más Derecha abre Patrones de enemigos.
+  Control más Arriba lee los enemigos visibles de uno en uno, empezando por el más cercano, aunque
+  estén fuera del alcance del sonido. Control más Abajo retrocede. También funciona en el menú de
+  pausa. La lista desaparece al reanudar la partida.
+- Cada entrada indica posición, tiempo hasta la próxima acción, ritmo habitual y movimiento cuando
+  se conocen. Por ejemplo, un limo azul puede decir «Actúa dentro de 2 pulsos. Actúa cada 2 pulsos.
+  Ciclo desde el próximo paso. Arriba, abajo». Un paso bloqueado puede repetirse. Los enemigos que
+  persiguen a su objetivo o se mueven al azar pueden cambiar de dirección.
+- Para un solo enemigo, usa Avance de página o Inicio y después Control más Arriba para consultar vida,
+  ritmo y movimiento. Pulsa Inicio para actualizar los datos cuando se mueva.
+
 ## Sonidos
 
-- Los enemigos zumban, los objetos tintinean, las paredes suenan sordas después de cada paso.
-- Izquierda y derecha en estéreo. Más agudo significa más arriba en el mapa, más grave más abajo. Más fuerte
-  es más cerca.
-- Un doble pitido agudo significa que un enemigo actúa en el próximo pulso. Por defecto solo suena para
-  un enemigo a tu lado; el ajuste "Sonido de enemigo a punto de actuar" puede hacerlo sonar para todos
-  los enemigos al alcance (útil para emboscarlos), o nunca.
+- La amenaza principal suena en el pulso. Puede sonar otro aviso si cabe antes del siguiente pulso.
+  Aunque haya silencio, puede haber más enemigos. Usa el escáner para comprobarlo.
+- Un gruñido corto indica espera. Un gruñido largo señala a un enemigo sin espera ni aviso.
+  Un doble pitido agudo avisa de una bomba encendida o un enemigo a punto de actuar. Puede que
+  solo se mueva. «Sonido de enemigo a punto de actuar» avisa por defecto de los enemigos contiguos.
+  Puedes ampliarlo a todos los que estén al alcance o desactivar el pitido de los enemigos.
+  Las bombas siguen avisando.
+- Las trampas chasquean a dos casillas o menos si cambia su posición respecto a ti. Los objetos
+  tintinean al detectarlos y al ponerte a su lado. Las paredes nuevas crujen si puedes cavarlas o
+  dan un golpe seco si no puedes. Pulsa C para consultar los cuatro lados.
+- Izquierda y derecha en estéreo. Más agudo arriba, más grave abajo, más fuerte más cerca. El
+  metrónomo opcional suena primero. Se oyen la música, las puertas, las voces y los efectos del juego.
 
 ## Descripciones de lo que hay en pantalla
 
@@ -106,11 +126,12 @@ Durante el juego:
 
 ## Ajustes
 
-En el juego: Opciones, Ajustes de mods, Crypt Access. Ahí puedes activar o desactivar los sonidos de
-enemigos, objetos y paredes, elegir qué enemigos avisan antes de actuar, ajustar su alcance y volumen, añadir un tic de metrónomo, congelar al empezar
-cada nivel y elegir si se anuncian los golpes a enemigos y la posición en los menús. Cuatro interruptores
-activan o desactivan las descripciones: cinemáticas y pantallas de título, tipos nuevos de enemigos,
-combates, y zonas, niveles de jefe y jefes.
+En el juego: Opciones, Crypt Access (la última entrada antes de Hecho). No necesitas ningún DLC. Ahí
+puedes activar o desactivar los sonidos de enemigos, objetos y paredes, elegir qué enemigos avisan antes
+de actuar, ajustar su alcance y volumen, añadir un tic de metrónomo, congelar al empezar cada nivel y
+elegir si se anuncian los golpes a enemigos y la posición en los menús. Cuatro interruptores activan o
+desactivan las descripciones: cinemáticas y pantallas de título, tipos nuevos de enemigos, combates, y
+zonas, niveles de jefe y jefes.
 
 ## Modos en los que el mod no puede ayudar
 

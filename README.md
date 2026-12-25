@@ -52,7 +52,8 @@ Everywhere:
 - R: repeat the last thing said.
 - Control plus Up or Down: read the details of what was last focused (an enemy's health and next move, an
   item's price and description, a setting's details), line by line.
-- Control plus Left or Right: switch between the Details, Events, Surroundings and Inventory lists.
+- Control plus Left or Right switches lists. Empty lists are skipped. While paused, Enemy patterns
+  comes just after Details, before Events, Surroundings and Inventory.
 
 In menus the game's own keys work (arrows, Enter, Escape, Left and Right to change values). Each menu says
 its title, its message and the selected entry with its position. Text fields echo what you type.
@@ -68,21 +69,37 @@ While playing:
   shrines, traps, signs).
 - N: the walkable route to the thing selected in the scanner ("3 right, 2 down, dig up").
 - U: the route to the nearest unexplored area.
-- B: beacon. A sound plays on every beat from the next turn of the route to the selected thing (or the
-  unexplored area) until you get there. B again turns it off.
+- B toggles the beacon at the next turn on your route to the selected thing or unexplored area.
+  The beacon falls silent during combat and returns automatically when the danger passes.
 - Shift plus arrows: move a review cursor over the map without moving; End puts it back on you.
 - C: the four tiles around you.
 - H: health. G: gold and diamonds. I: inventory. L: depth, floor, song time left and whether the exit is
   locked. M: coin multiplier.
 
+## Learning enemy patterns
+
+- Press Space to freeze. From Details, press Control plus Right for Enemy patterns. Control plus Up
+  reads each visible enemy, nearest first, even beyond sound range. Control plus Down goes back.
+  This also works from the pause menu. The list disappears when play resumes.
+- Each entry gives position, time until the next action, usual rhythm and movement when known.
+  A blue slime might say “Acts in 2 beats. Acts every 2 beats. Cycle starting with the next step.
+  Up, down.” A blocked step can repeat. Chasing and random enemies can change direction.
+- For one enemy, use Page Down or Home and then Control plus Up for health, timing and movement.
+  Press Home to refresh after it moves.
+
 ## Sounds
 
-- Enemies buzz, items chime, walls make a soft thud after each of your moves.
-- Left and right are stereo. Higher pitch means above you on the map, lower pitch below you. Louder is
-  closer.
-- A high double beep means an enemy acts on the next beat. By default you hear it only for an enemy
-  next to you; the setting "Enemy about to act sound" can play it for every enemy in range (good for
-  ambushes), or never.
+- Listen for the main threat on the beat. A second cue may follow in the gap before the next beat.
+  A quiet gap does not mean the room is clear. Use the scanner to check.
+- A short grunt marks a wait. A full growl marks an enemy without a wait or warning.
+  A high double beep signals a lit bomb or an enemy due to act. An action can be a move.
+  “Enemy about to act sound” defaults to adjacent enemies. You can extend it to all enemies in
+  range or turn the enemy beep off. Bomb warnings stay on.
+- Traps clack within two tiles when their relative position changes. Items chime when first
+  noticed and again when you get next to them. New walls crunch if you can dig them or knock
+  if you cannot. Press C to check all four sides.
+- Left and right are stereo. Higher pitch means above, lower means below. Louder means closer.
+  The optional metronome ticks first. The game keeps its own music, doors, voices and effects.
 
 ## Descriptions of what is on screen
 
@@ -104,9 +121,10 @@ While playing:
 
 ## Settings
 
-In the game: Options, Mod settings, Crypt Access. There you can turn the enemy, item and wall sounds on or
-off, choose which enemies give the about-to-act warning, set their range and volume, add a metronome tick, freeze automatically at the start of each floor,
-and choose whether hits on enemies and menu positions are spoken. Four switches turn the descriptions on
+In the game: Options, Crypt Access (the last entry before Done). You do not need any DLC for it. There
+you can turn the enemy, item and wall sounds on or off, choose which enemies give the about-to-act
+warning, set their range and volume, add a metronome tick, freeze automatically at the start of each
+floor, and choose whether hits on enemies and menu positions are spoken. Four switches turn the descriptions on
 or off: cutscenes and title screens, new kinds of enemies, fights, and zones, boss arenas and bosses.
 
 ## Modes where the mod cannot help

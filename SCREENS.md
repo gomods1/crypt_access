@@ -17,7 +17,7 @@ MenuReader, not opened in a test yet), gap (known not to read well). Menu names 
 ## Menus
 
 - pause (in a run and in the lobby): verified.
-- settings (Options and every sub page share this menu): verified for Options, Misc, Latency, Mod settings, Crypt Access page, Extra modes.
+- settings (Options and every sub page share this menu): verified for Options, Misc, Latency, Mod options, Crypt Access page, Extra modes. The Crypt Access row of Options itself: verified, also with Mod options hidden as it is without the Synchrony DLC (2026-12-25).
 - optionsControls (key rebinding table): verified, rows read as "selected cell. rest of row". Rebinding prompt: verified (RebindReader).
 - leaderboards: verified (rows "rank, name, time, watch").
 - runSummary: verified (killer, score, duration, options).
@@ -33,6 +33,8 @@ MenuReader, not opened in a test yet), gap (known not to read well). Menu names 
 - autoSaveLoad ("Loading saved run") and autoSaveConfirmLoad ("restore last session?"): verified.
 
 ## Not menus
+
+- Enemy patterns, v0.5.0. Verified on 2026-12-18 in the Spanish tutorial with Space and the pause menu. Control plus Right from Details opens the visible enemy list. Control plus Up reads position, readiness, cadence and movement. A door remained selected while reviewing two slimes. The list cleared on resume.
 
 - Character grid (necro.client.CharacterSelector, "Choose your character"): verified, CharSelectReader (name, locked, ready). Control plus Up reads the portrait description (written, not yet seen in a test).
 - Lobby level: verified (stairs with names and lock state, NPC labels, character room selectors with stats, doors, the diamond shop and an item unlock).

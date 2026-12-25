@@ -11,7 +11,7 @@ local Buffers = {}
 local MAX_EVENTS = 200
 
 -- Order of the buffers when switching with Ctrl+Left/Right.
-local order = { "details", "events", "surroundings", "inventory" }
+local order = { "details", "patterns", "events", "surroundings", "inventory" }
 local buffers = {}
 for _, id in ipairs(order) do
 	buffers[id] = { id = id, items = {}, cursor = 0 }
@@ -61,6 +61,9 @@ function Buffers.clear(id)
 	if buffers[id] then
 		buffers[id].items = {}
 		buffers[id].cursor = 0
+		if current == id then
+			current = "details"
+		end
 	end
 end
 
@@ -103,10 +106,11 @@ function Buffers.switch(delta)
 		local b = buffers[order[i]]
 		if #b.items > 0 then
 			current = order[i]
-			if current == "events" then
+			if current == "events" or current == "patterns" then
 				b.cursor = 0
 			end
-			Speech.say(Strings.get("buffer.switch", { name = nameOf(current), count = #b.items }), true)
+			local key = #b.items == 1 and "buffer.switchOne" or "buffer.switch"
+			Speech.say(Strings.get(key, { name = nameOf(current), count = #b.items }), true)
 			return
 		end
 	end
