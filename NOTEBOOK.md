@@ -13,7 +13,7 @@
 
 ## Stages
 
-- Audio prioritization and paused enemy review, local v0.5.0 (2026-12-18). Two offline tutorials and a generated Cadence 1-1 run on Steam 22938426, Spanish with NVDA. Listened to game-only captures and measured cue spacing. Checked speech in the log. Rebuilt and verified the unpublished local ZIP and package after correcting NPC classification. Player listening, faster floors and Bard remain open.
+- Audio prioritization and paused enemy review, released in v0.5.0 on 2026-12-25 (user's choice, before the listening check). Two offline tutorials and a generated Cadence 1-1 run on Steam 22938426, Spanish with NVDA. Listened to game-only captures and measured cue spacing. Checked speech in the log. Player listening, faster floors and Bard remain open.
 
 - Recon (game-recon): done (2026-11-23)
 - Injection (inject): done (2026-11-23). Route: the game's own Lua mod system plus a `config.json` whitelist entry.
@@ -171,6 +171,10 @@
 
 ## Open questions
 
+- Issue 1 was closed with v0.5.0; the reporter has not confirmed the fix or that they lack the Synchrony DLC (HYPOTHESIS for their case).
+- The shared installer's final message still says "Options, Mod settings, Crypt Access". It should say "Options, Crypt Access". That text is in the installer repo and needs a rebuild.
+- Package.install did not delete CryptAccess-0.4.2.necromod after updating to 0.5.0 on 2026-12-25 (log: "installed", then "up to date" on the second mount, so no old version matched in its loop). Harmless so far: getLatestVersion takes the last entry. Cause not looked into.
+
 
 - Unspoken on-screen text, still untested (code written 2026-11-24, needs an online session or a mode): session lobby status and other players' mod state (CharSelectReader.lua), missing-mods list rows and mod download overlay (Overlays.lua, MenuReader watchChoices), win streak and Deathless win count on L, Tempo's "curse reset" after a kill, the run seed on the summary in a seeded mode.
 - Online multiplayer: hosting an IP session unmounts Crypt Access, because `networkMods` drops unpackaged mods online unless the advanced setting `mod.system.allowUnpackagedNetworkMods` ("Modo de desarrollo de mods de red", visible since config.multiplayer and config.modPermissive are true) is on (base/necro/mod/NetworkMods.lua 36-40, 82-125; proven by log 2026-11-23). Turning that setting on from the dev console was refused by the permission classifier. The lasting route is a packaged mod (the game sends packaged mods to every player); with that in mind the mod now stays silent and passes every key through when Native.available is false. Decision (user, 2026-11-23): document only; online play is explained in the README, no packaged release for now. Packaged route tested locally: `Mods.compile("CryptAccess")` (engineModule necro.mod.Mods) writes %LOCALAPPDATA%\NecroDancer\mods\CryptAccess-0.1.0.necromod (it packs everything in the folder, including the speech log and dev\, so exclude those before any real package); after a restart, `Mods.unload` + `Mods.load("CryptAccess", true)` + `Mods.applyChanges()` mounts it ("Mounting packed mod") and it works. Hosting a session to test it online was refused by the permission classifier; the package was deleted and the unpacked copy restored. The user then declined an online test session (2026-11-23): online multiplayer stays untested by decision.
@@ -190,6 +194,8 @@
 - `tools/SendKeys.ps1 -Keys UP,ESC` sends real OS keys (steals focus; prefer `key()`).
 
 ## Test log
+
+- 2026-12-25 (Claude, second PC): release v0.5.0 published with tools/release.ps1 -GameDir -Prism: package 74 files, zip 95 entries, installer sandbox install/uninstall ok from the local zip and from GitHub (89 files). https://github.com/gomods1/crypt_access/releases/tag/v0.5.0. Then a normal install with the online installer on that PC (no dev junction): 0.5.0 mounted, startup speech and saved run restored, no errors.
 
 - 2026-12-25 (Claude, dev console, second PC: game in C:\Program Files (x86)\Steam, Synchrony owned): Options row for issue 1. From the restored run's pause menu: Options read "Crypt Access, 9 de 10" with the "mod" group set to HIDDEN from the console (what the game does without the DLC), Enter opened the page with 17 settings, metronome toggled on and off and written to SynchronyOptions.lua both times, Escape returned to the row. Not tested on an account without the DLC. No game log errors.
 
